@@ -1,5 +1,5 @@
 # Debian official multi-architecture index, captured 2026-09-13.
-FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS toolchain
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c AS toolchain
 
 # Snapshot fixes transitive packages too. APT signatures remain mandatory;
 # only expiry is disabled for the immutable historical package index.
@@ -23,7 +23,7 @@ RUN make local-build local-test
 FROM build AS test
 CMD ["make", "local-test", "local-smoke"]
 
-FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS game
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c AS game
 COPY --from=build /work/build/ChessCLI /usr/local/bin/ChessCLI
 USER 65532:65532
 ENV LANG=C.UTF-8 TERM=xterm-256color
